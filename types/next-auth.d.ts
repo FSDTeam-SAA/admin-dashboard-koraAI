@@ -7,6 +7,7 @@ declare module "next-auth" {
     profileImage?: { public_id?: string; url?: string };
     accessToken: string;
     refreshToken: string;
+    mustChangePassword?: boolean;
   }
   interface Session {
     user: {
@@ -15,6 +16,7 @@ declare module "next-auth" {
       name: string;
       email: string;
       profileImage?: { public_id?: string; url?: string };
+      mustChangePassword?: boolean;
     };
     accessToken: string;
     refreshToken: string;
@@ -24,6 +26,7 @@ declare module "next-auth" {
 declare module "next-auth/jwt" {
   interface JWT {
     _id: string;
+    mustChangePassword?: boolean;
     role: string;
     profileImage?: { public_id?: string; url?: string };
     accessToken: string;

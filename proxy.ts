@@ -16,6 +16,21 @@ export const proxy = auth((req) => {
     pathname.startsWith("/forgot-password") ||
     pathname.startsWith("/verify-otp") ||
     pathname.startsWith("/reset-password");
+  const isChangePasswordPage = pathname.startsWith("/change-password");
+  const mustChangePassword = req.auth?.user?.mustChangePassword === true;
+
+  if (!isLoggedIn && isChangePasswordPage) {
+    return NextResponse.redirect(loginUrl(req, "session_required"));
+  }
+
+  // Invited staff on a temporary password must choose their own before anything else.
+  if (isLoggedIn && mustChangePassword && !isChangePasswordPage) {
+    return NextResponse.redirect(new URL("/change-password", req.url));
+  }
+
+  if (isLoggedIn && isChangePasswordPage && !mustChangePassword) {
+    return NextResponse.redirect(new URL("/dashboard", req.url));
+  }
 
   if (!isLoggedIn && !isAuthPage) {
     return NextResponse.redirect(loginUrl(req, "session_required"));

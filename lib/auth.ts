@@ -82,6 +82,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             profileImage: data.data.profileImage,
             accessToken: data.data.accessToken,
             refreshToken: data.data.refreshToken,
+            mustChangePassword: data.data.mustChangePassword === true,
           };
         } catch (error) {
           if (error instanceof CredentialsSignin) {
@@ -103,6 +104,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         token.profileImage = user.profileImage;
         token.accessToken = user.accessToken;
         token.refreshToken = user.refreshToken;
+        token.mustChangePassword = user.mustChangePassword === true;
       }
       return token;
     },
@@ -111,6 +113,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       session.user.name = token.name as string;
       session.user.email = token.email as string;
       session.user.role = token.role as string;
+      session.user.mustChangePassword = token.mustChangePassword === true;
       session.user.profileImage = token.profileImage as {
         public_id?: string;
         url?: string;
