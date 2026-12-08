@@ -26,6 +26,7 @@ const loginErrorMessages: Record<string, string> = {
   second_factor_required: "Enter a fresh six-digit code from your authenticator app.",
   session_required: "Please sign in to continue.",
   session_expired: "Your session expired. Please sign in again.",
+  reauth_required: "Sign in again to confirm it's you. You'll return to the page you were on.",
 };
 
 function getLoginErrorMessage(result?: {

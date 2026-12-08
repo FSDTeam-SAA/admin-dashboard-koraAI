@@ -16,5 +16,3 @@
 .ib-shell .nv-brand-mark,.tk-shell .nv-brand-mark{background:transparent;border:1px solid #252d35;color:#edf1f5;border-radius:8px;font-weight:500;letter-spacing:-3px}
 .ib-message-input{order:-1;flex-basis:100%;width:100%;min-height:48px;background:transparent;border:0;resize:vertical;outline:0;padding:0 2px;font-size:11px;line-height:1.7;color:#dbe5ef}
 .ib-message-input::placeholder{color:#8999a9}.ib-message-input:disabled{opacity:.6}.ib-composer .ib-send{margin-left:auto}.ib-composer .ib-send:hover{background:#2a74dd}
-.ib-mail-folders .ib-unavailable-folders{margin-top:10px;border-top:1px solid #273441;padding-top:10px}.ib-mail-folders nav button:disabled{opacity:.4;cursor:not-allowed}.ib-mail-folders nav button:disabled:hover{background:transparent}
-@media(max-width:1023px){.ib-mail-folders .ib-unavailable-folders{display:none}}
