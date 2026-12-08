@@ -22,7 +22,7 @@ export function isNovyaRoute(parts: string[]): boolean {
   if (root === "tasks") return parts.length === 1 || (parts.length === 2 && (["create", "team"].includes(section) || id(section))) || (parts.length === 3 && id(section) && record === "edit");
   if (root === "system-health") return parts.length === 1 || (parts.length === 3 && ["services", "incidents"].includes(section) && id(record));
   if (root === "workflows") return parts.length === 1 || (section === "runs" ? parts.length === 2 || (parts.length === 3 && id(record)) : parts.length === 2 && /^[a-z][a-z0-9_]*$/.test(section));
-  if (!["management", "team", "kora", "live-view", "approvals"].includes(root)) return false;
+  if (!["management", "team", "kora", "live-view", "approvals", "sales"].includes(root)) return false;
   if (parts.length === 1) return true;
   if (["management/health-risk", "management/plans-billing", "team/recruiting", "kora/brain", "kora/sources"].includes(base)) return parts.length === 2;
   if (base === "kora/conversations") return parts.length === 3 && id(record);
@@ -31,7 +31,7 @@ export function isNovyaRoute(parts: string[]): boolean {
   if (!resource) return false;
   const tail = root === "approvals" ? (section === "all" ? parts.slice(2) : parts.slice(1)) : parts.slice(2);
   if (!tail.length) return true;
-  if (tail[0] === "create") return tail.length === 1 && !!resource.fields;
+  if (tail[0] === "create") return tail.length === 1 && !!resource.fields && resource.creatable !== false;
   if (!id(tail[0]) || tail.length > 2) return false;
   return tail.length === 1 || (tail[1] === "edit" ? !!resource.fields : !!resource.tabs?.some(([, key]) => key === tail[1]));
 }

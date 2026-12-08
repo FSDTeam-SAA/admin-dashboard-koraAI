@@ -32,8 +32,8 @@ function ResetForm() {
       await authApi.resetPassword({ email, otp, password, confirmPassword });
       toast.success("Password reset successfully!");
       router.push("/login");
-    } catch (err: any) {
-      toast.error(err?.response?.data?.message || "Failed to reset password");
+    } catch (err: unknown) {
+      toast.error((err as { response?: { data?: { message?: string } } })?.response?.data?.message || "Failed to reset password");
     } finally {
       setLoading(false);
     }
@@ -53,7 +53,7 @@ function ResetForm() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              minLength={6}
+              minLength={8}
               className="pr-10"
             />
             <button type="button" onClick={() => setShowPwd(!showPwd)}
@@ -65,7 +65,7 @@ function ResetForm() {
           </div>
         </div>
 
-        <p className="auth-hint">Use at least 6 characters.</p>
+        <p className="auth-hint">Use at least 8 characters.</p>
 
         <div className="auth-field">
           <Label htmlFor="confirm-password">Confirm new password</Label>

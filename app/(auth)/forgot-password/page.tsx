@@ -22,8 +22,8 @@ export default function ForgotPasswordPage() {
       await authApi.forgotPassword({ email });
       toast.success("OTP sent to your email!");
       router.push(`/verify-otp?email=${encodeURIComponent(email)}&type=reset`);
-    } catch (err: any) {
-      toast.error(err?.response?.data?.message || "Failed to send OTP");
+    } catch (err: unknown) {
+      toast.error((err as { response?: { data?: { message?: string } } })?.response?.data?.message || "Failed to send OTP");
     } finally {
       setLoading(false);
     }

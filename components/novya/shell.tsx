@@ -24,7 +24,7 @@ export const navigation = [
     { label: "Live View", href: "/live-view", icon: Radio }, { label: "Approvals", href: "/approvals", icon: ShieldCheck },
     { label: "Tasks", href: "/tasks", icon: CheckSquare }, { label: "Inbox", href: "/inbox", icon: Inbox },
     { label: "Calendar", href: "/calendar", icon: CalendarDays }, { label: "Management", href: "/management", icon: Building2 },
-    { label: "Team", href: "/team", icon: Users }, { label: "System Health", href: "/system-health", icon: Activity },
+    { label: "Team", href: "/team", icon: Users }, { label: "Sales", href: "/sales", icon: Briefcase }, { label: "System Health", href: "/system-health", icon: Activity },
     { label: "Workflows", href: "/workflows", icon: Workflow },
 ];
 export const subnavigation: Record<string, [
@@ -36,6 +36,7 @@ export const subnavigation: Record<string, [
     kora: [["New Chat", "/kora"], ["Folders", "/kora/folders"], ["Investigations", "/kora/investigations"], ["Cases", "/kora/cases"], ["Actions", "/kora/actions"], ["Kora Brain", "/kora/brain"], ["Knowledge", "/kora/knowledge"], ["Sources", "/kora/sources"], ["History", "/kora/history"]],
     "live-view": [["Overview", "/live-view"], ["All Conversations", "/live-view/conversations"], ["Channels", "/live-view/channels"], ["Organizations", "/live-view/organizations"]],
     tasks: [["My Tasks", "/tasks"], ["Team Tasks", "/tasks/team"]],
+    sales: [["Leads", "/sales/leads"], ["Partners", "/sales/partners"], ["Territories", "/sales/territories"], ["Partner Requests", "/sales/requests"], ["Commission Rules", "/sales/commission-rules"], ["Payouts", "/sales/payouts"]],
     settings: [["Overview", "/settings"], ["General", "/settings/general"], ["Company", "/settings/company"], ["Branding & Domains", "/settings/branding"], ["Roles & Access", "/settings/roles"], ["Security", "/settings/security"], ["Notifications", "/settings/notifications"], ["Integrations & API", "/settings/integrations"], ["Kora & AI Defaults", "/settings/kora"], ["Data & Privacy", "/settings/data"], ["Audit & Compliance", "/settings/audit"], ["Advanced", "/settings/advanced"]],
 };
 const subnavIcons: Record<string, LucideIcon> = {
@@ -47,6 +48,7 @@ const subnavIcons: Record<string, LucideIcon> = {
     "/kora/actions": Zap, "/kora/brain": Brain, "/kora/knowledge": BookOpen, "/kora/sources": Upload, "/kora/history": History,
     "/live-view": Radio, "/live-view/conversations": MessageSquare, "/live-view/channels": Globe, "/live-view/organizations": Building2,
     "/tasks": CheckSquare, "/tasks/team": Users,
+    "/sales/leads": UserPlus, "/sales/partners": Users, "/sales/territories": Globe, "/sales/requests": Inbox, "/sales/commission-rules": SlidersHorizontal, "/sales/payouts": CreditCard,
     "/settings": LayoutDashboard, "/settings/general": Settings, "/settings/company": Building2, "/settings/branding": Palette,
     "/settings/roles": Users, "/settings/security": ShieldCheck, "/settings/notifications": Bell, "/settings/integrations": Plug,
     "/settings/kora": Sparkles, "/settings/data": Database, "/settings/audit": ShieldCheck, "/settings/advanced": SlidersHorizontal,

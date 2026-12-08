@@ -52,6 +52,7 @@ export function NovyaPage({ parts }: {
     if (parts.join("/") === "management/organizations/create") return <OrganizationCreate/>;
     if (root === "live-view" && parts[1] === "conversations" && parts[2]) return <LiveSessionPage id={parts[2]}/>;
     if (root === "profile") return <ProfilePage/>;
+    if (root === "sales" && parts.length === 1) return <ResourceList resource={resources["sales/leads"]} base="sales/leads"/>;
     if (root === "tasks")
         return <TasksPage parts={parts.slice(1)}/>;
     if(root==="workflows"&&parts[1]==="runs"&&!parts[2])return <WorkflowRuns/>;

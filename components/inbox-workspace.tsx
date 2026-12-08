@@ -51,7 +51,7 @@ import {
   Users,
   Video,
   X,
-  Star, Inbox, Clock, FilePenLine, RefreshCw, ChevronRight, Reply, Forward, Sparkles,
+  Star, Inbox, FilePenLine, RefreshCw, ChevronRight, Reply, Forward, Sparkles,
 } from "lucide-react";
 
 type InboxWorkspaceProps = {
@@ -1375,7 +1375,7 @@ export function InboxWorkspace({
               <nav aria-label="Email folders">
                 {([{ id: "inbox", label: "Inbox", icon: Inbox }, { id: "starred", label: "Starred", icon: Star }, { id: "sent", label: "Sent", icon: Send }, { id: "draft", label: "Drafts", icon: FilePenLine }] as const).map(folder => <button key={folder.id} className={emailFolder === folder.id ? "selected" : ""} aria-pressed={emailFolder === folder.id} onClick={() => changeMailFolder(folder.id)}><folder.icon size={13}/><span>{folder.label}</span>{emailFolder === folder.id && <small>{mailsResponse?.data?.pagination?.total ?? mails.length}</small>}</button>)}
               </nav>
-              <nav className="ib-unavailable-folders" aria-label="Additional mail folders"><button disabled title="Snooze is not available yet"><Clock size={13}/><span>Snoozed</span></button><button disabled title="Scheduled delivery is not available yet"><CalendarDays size={13}/><span>Scheduled</span></button><button disabled title="Trash recovery is not available yet"><Trash2 size={13}/><span>Trash</span></button></nav>
+              
               <div className="ib-mail-account"><Mail size={15}/><div><strong>{session?.user?.email || "Admin mailbox"}</strong><span>NOVYA workspace</span></div></div>
             </aside>
             <section className="ib-mail-list" aria-label="Email list">

@@ -54,7 +54,9 @@ export function errorMessage(error: unknown): string {
         message?: string;
     };
     if (e.response?.status === 403 && /tenant access|access grant/i.test(e.response.data?.message??""))return e.response.data!.message!;
-    if (e.response?.status === 403)
-        return "Your role does not have permission to access this information.";
+    if (e.response?.status === 403) {
+        const missing = /^Missing permission: (.+)$/.exec(e.response.data?.message ?? "");
+        return missing ? `Your role is missing the permission ${missing[1]}. Ask a Platform Admin to grant it.` : e.response.data?.message || "Your role does not have permission for this action.";
+    }
     return e.response?.data?.message ?? e.message ?? "Unable to load data. Please try again.";
 }
