@@ -50,8 +50,8 @@ function OTPForm() {
       await authApi.verifyResetOtp({ email, otp: otpCode });
       toast.success("OTP verified!");
       router.push(`/reset-password?email=${encodeURIComponent(email)}&otp=${otpCode}`);
-    } catch (err: any) {
-      toast.error(err?.response?.data?.message || "Invalid OTP");
+    } catch (err: unknown) {
+      toast.error((err as { response?: { data?: { message?: string } } })?.response?.data?.message || "Invalid OTP");
     } finally {
       setLoading(false);
     }
