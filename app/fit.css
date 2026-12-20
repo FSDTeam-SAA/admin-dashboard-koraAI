@@ -1,0 +1,127 @@
+/* Fit mode: on desktop-size screens every page fits the viewport without page scroll.
+   Lists size themselves with useFitLimit (lib/use-fit-limit.ts) and paginate. Smaller
+   screens (< 1024px wide or < 600px tall) keep normal scrolling. */
+@media (min-width:1024px) and (min-height:600px){
+  .nv-shell .nv-body .nv-content{padding-top:18px;padding-bottom:12px}
+  /* Cards that reserved a minimum height now size to their rows. */
+  .nv-shell .mg-directory,.nv-shell .nc-directory{min-height:0}
+  /* Side cards fill the height of the table card and never make the page taller. */
+  .nv-shell .mg-dashboard-grid{align-items:stretch}
+  .nv-shell .mg-summary-grid{height:0;min-height:100%;overflow:hidden;grid-template-rows:repeat(2,minmax(0,1fr))}
+  .nv-shell .mg-summary-grid>.nc-card{min-height:0;overflow-y:auto}
+  /* Denser page chrome so more rows fit under the heading and KPI cards. */
+  .nv-shell .nc-page-heading{margin-bottom:14px}
+  .nv-shell .mg-kpis{margin-bottom:12px}
+  .nv-shell .mg-kpis>*{min-height:0;padding-top:12px;padding-bottom:12px}
+  .nv-shell .mg-kpis>* strong{margin-top:0}
+  .nv-shell .mg-summary-value{margin:8px 0 10px}
+  .nv-shell .tm-invite-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding:8px 14px;border:1px solid #2a3340;border-radius:10px;background:#0b1118;color:#9fb0c3;font-size:11px}
+  /* Side cards that are capped to the main card's height scroll inside themselves (thin bar) instead of cutting content off. */
+  .nv-shell .mg-summary-grid>.nc-card,.nv-shell .fit-split>*:nth-child(n+2),.nv-shell .lv-columns>.lv-stack,.nv-shell .tk-columns>.tk-side,.nv-shell .st-page .nv-two-column>.nv-stack,.nv-shell .kr-columns:not(.kr-chat-columns)>*:nth-child(n+2),.nv-shell .fit-scroll{scrollbar-width:thin;scrollbar-color:#2a3340 transparent;overscroll-behavior:contain}
+  /* Secondary card next to the main one instead of below it; it fills the main card's height. */
+  .nv-shell .fit-split{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:16px;align-items:stretch}
+  .nv-shell .fit-split>*{margin-top:0}
+  .nv-shell .fit-split>*:nth-child(n+2){height:0;min-height:100%;overflow-y:auto}
+  /* Kora lists: shorter cards and rows, and no forced full-height panel. */
+  .nv-shell .kr-list-panel{min-height:0}
+  /* Kora list pages: the side panel matches the list panel's height and scrolls inside. */
+  .nv-shell .kr-columns:not(.kr-chat-columns)>*:nth-child(n+2){height:0;min-height:100%;overflow-y:auto}
+  .nv-shell .kr-record-card{min-height:0;padding-top:12px;padding-bottom:12px}
+  .nv-shell .kr-history-row{min-height:0;padding-top:11px;padding-bottom:11px}
+  .nv-shell .kr-metrics .nv-metric{min-height:0;padding-top:9px;padding-bottom:9px}
+  .nv-shell .kr-section-heading{margin:10px 0 9px}
+  /* Live view: the side stack fills the list's height instead of making the page taller. */
+  .nv-shell .lv-columns{align-items:stretch}
+  .nv-shell .lv-columns>.lv-stack{height:0;min-height:100%;overflow-y:auto}
+  /* Tasks: side cards fill the list's height instead of making the page taller. */
+  .nv-shell .tk-columns{align-items:stretch}
+  .nv-shell .tk-columns>.tk-side{height:0;min-height:100%;overflow-y:auto}
+  .nv-shell .tk-columns>.tk-side{display:flex;flex-direction:column}
+  .nv-shell .tk-columns>.tk-side>:last-child{flex:1 0 auto}
+  .nv-shell .tk-row{min-height:0;padding-top:9px;padding-bottom:9px}
+  /* Settings > Roles: the side panels fill the table's height instead of making the page taller. */
+  .nv-shell .st-page .nv-two-column{align-items:stretch}
+  .nv-shell .st-page .nv-two-column>.nv-stack{height:0;min-height:100%;overflow-y:auto}
+
+  /* ── Fill pattern ─────────────────────────────────────────────────────────────
+     The page is a column as tall as the content area; heading, KPI cards and toolbars keep
+     their size and the main panel row ("grow" element) takes the rest. Panels in that row
+     scroll inside themselves, so the page never scrolls. Lists sized by useFitLimit measure
+     the panel they sit in and fill it with whole rows. */
+  .nv-shell .nv-content:has(> .nv-two-column),
+  .nv-shell .nv-content:has(> :is(.ov-page,.lv-page,.tm-page,.st-page,.tk-page,.cl-page,.kr-page:not(.kr-folders))){display:flex;flex-direction:column;gap:14px}
+  .nv-shell .nv-content:has(> .nv-two-column)>*,
+  .nv-shell :is(.ov-page,.lv-page,.tm-page,.st-page,.tk-page,.cl-page,.kr-page:not(.kr-folders))>*{flex-shrink:0;margin-bottom:0}
+  .nv-shell .nv-content>:is(.ov-page,.lv-page,.tm-page,.st-page,.tk-page,.cl-page,.kr-page:not(.kr-folders)){flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:14px;width:100%;align-self:stretch}
+  .nv-shell .st-page>form{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:14px;width:100%;align-self:stretch}
+  .nv-shell .st-page>form>*{flex-shrink:0;margin:0}
+  /* grow elements */
+  .nv-shell .nv-content>.nv-two-column,
+  .nv-shell :is(.ov-page>.ov-main-grid,.lv-page>.lv-columns,.tm-page>.tm-columns:last-child,.st-page>form>.st-config-grid,.st-page>.st-config-grid,.tk-page>.tk-grid-panel,.cl-page>.cl-layout,.kr-page>.kr-columns){flex:1 1 0;min-height:260px;margin-top:0;align-items:stretch;grid-template-rows:minmax(0,1fr)}
+  /* every column of a grow row scrolls inside itself */
+  .nv-shell .nv-content>.nv-two-column>*,
+  .nv-shell :is(.ov-page>.ov-main-grid,.lv-page>.lv-columns,.tm-page>.tm-columns:last-child,.st-page>form>.st-config-grid,.st-page>.st-config-grid,.cl-page>.cl-layout,.kr-page>.kr-columns)>*{min-height:0;height:auto;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#2a3340 transparent;overscroll-behavior:contain}
+  .nv-shell .tm-page{gap:12px}
+  .nv-shell .tm-page .tm-card>header{margin-bottom:10px}
+  .nv-shell .tk-page>.tk-grid-panel{display:flex;flex-direction:column}
+  .nv-shell .tk-page>.tk-columns{flex:1 1 0;min-height:260px;grid-template-rows:minmax(0,1fr)}
+  .nv-shell .tk-columns>.tk-work-list{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+  .nv-shell .tk-columns>.tk-work-list>div:has(>.tk-group),.nv-shell .tk-columns>.tk-work-list>div:has(>.tk-row){flex:1 1 0;min-height:0;overflow-y:auto}
+  .nv-shell .tk-page>.tk-grid-panel>.tk-grid-scroll{flex:1 1 0;min-height:0;overflow:auto}
+  /* Settings sections: the "Configuration scope" panel becomes one compact row with the save bar. */
+  .nv-shell .st-page .st-safeguards{padding:10px 16px}
+  .nv-shell .st-page .st-safeguards>.nv-panel-head{display:none}
+  .nv-shell .st-page .st-scope-grid{gap:10px}
+  .nv-shell .st-page .st-scope-grid>*{padding:8px 12px;min-height:0}
+  .nv-shell .st-page .st-scope-grid>* p{display:none}
+  .nv-shell .st-page .st-save-bar{margin-top:8px;padding-top:8px}
+  /* Compact KPI rows used by these pages. */
+  .nv-shell :is(.nv-metrics,.lv-metrics,.tk-metrics,.ov-metrics){margin-bottom:0}
+  .nv-shell .nv-metrics>.nv-metric{min-height:0;padding-top:11px;padding-bottom:11px}
+  .nv-shell .lv-metrics>.lv-metric,.nv-shell .tk-metrics>.tk-metric{min-height:0;padding-top:12px;padding-bottom:12px}
+  .nv-shell .ov-metrics>.ov-metric{min-height:0;padding-top:14px;padding-bottom:14px}
+  /* Workflow library: category tabs + one fitted, paged grid. */
+  .nv-shell .wf-categories{margin-bottom:12px}
+  .nv-shell .wf-library>section{margin-bottom:12px}
+  .nv-shell .wf-library>section>h2{margin-bottom:8px}
+  .nv-shell .nv-workflow-card{min-height:0;padding-top:12px;padding-bottom:12px}
+  /* Kora folders: one row of folders (paged), then the fitted conversation grid. */
+  .nv-shell .kr-folders>section{margin-top:0}
+  .nv-shell .kr-folders .kr-section-title{margin-bottom:8px}
+  .nv-shell .kr-folders .fit-pager{margin-top:10px}
+  .nv-shell .kr-folders .nv-folder-card{min-height:0}
+  /* Settings overview: six configuration groups in a 3 x 2 grid. */
+  .nv-shell .nv-settings-overview-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:0}
+  .nv-shell .nv-settings-overview-grid>.nv-settings-card{padding:14px 16px}
+  .nv-shell .nv-settings-overview-grid .st-overview-links{margin:8px 0;padding:4px 0;gap:0;display:flex;flex-direction:column}
+  .nv-shell .nv-settings-overview-grid .st-overview-links>a{padding-top:4px;padding-bottom:4px;min-height:0}
+  .nv-shell .nv-settings-overview-grid>.nv-settings-card>p{margin-top:6px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  .nv-shell .nv-settings-overview-grid>.nv-settings-card{padding:12px 14px}
+  .nv-shell .st-page>.nv-panel:has(.nv-settings-config){padding-top:12px;padding-bottom:12px}
+  .nv-shell .st-page>.nv-panel:has(.nv-settings-config)>.nv-panel-head{margin-bottom:6px}
+  .nv-shell .st-page>.nv-panel:has(.nv-settings-config)>.nv-panel-head p{display:none}
+  /* Pagers inside fitted panels sit tight under their rows. */
+  .nv-shell .fit-pager,.nv-shell .tm-pager{margin-top:10px}
+  /* Overview: insight cards become compact rows (text left, action right) so the main grid keeps its room. */
+  .nv-shell .ov-page{gap:12px}
+  .nv-shell .ov-metric-value{margin:6px 0 4px;min-height:0}
+  .nv-shell .ov-section-heading p{display:none}
+  .nv-shell .ov-insights .ov-section-heading{margin-bottom:8px}
+  .nv-shell .ov-insight{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;padding:11px 14px;min-height:0}
+  .nv-shell .ov-insight>.ov-insight-top{grid-column:1}
+  .nv-shell .ov-insight>.ov-insight-top .ov-icon{display:none}
+  .nv-shell .ov-insight>.ov-insight-detail{grid-column:1;margin:0}
+  .nv-shell .ov-insight>.nv-button{grid-column:2;grid-row:1 / span 2;margin:0}
+  .nv-shell .ov-page>.ov-main-grid{min-height:300px}
+  /* Settings overview: platform values in one row next to the action. */
+  .nv-shell .nv-settings-config{grid-template-columns:minmax(0,1fr) auto;gap:20px}
+  .nv-shell .nv-settings-config>div:first-child{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}
+  /* Team org map cards: a little denser. */
+  .nv-shell .tm-org-map .tm-structure{padding-top:10px;padding-bottom:10px}
+  .nv-shell .tm-page .tm-card{padding-top:14px;padding-bottom:14px}
+  /* System health: shorter pulse chart and compact service cards so the service grid gets room. */
+  .nv-shell .nv-pulse-chart{height:150px}
+  .nv-shell .nv-card-grid>[data-fit-item]{padding:12px 14px}
+  .nv-shell .nv-card-grid>[data-fit-item] .nv-key-value{padding-top:3px;padding-bottom:3px;min-height:0}
+  .nv-shell .nv-card-grid.mt-5:has(>[data-fit-item]){margin-top:12px}
+}

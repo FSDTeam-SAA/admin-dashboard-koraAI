@@ -100,7 +100,7 @@ export function DatePickerPopover({ open, onOpenChange, value, onChange }: Props
   const renderMonths = () => (
     <div className="space-y-5">
       {yearList.map((year) => (
-        <div key={year} className="rounded-2xl bg-[#0d1526] p-4">
+        <div key={year} className="rounded-2xl bg-[#0b1117] p-4">
           <p className="mb-3 text-sm font-semibold text-gray-200">{year}</p>
           <div className="grid grid-cols-6 gap-2">
             {MONTH_NAMES.map((_, monthIndex) => {
@@ -114,7 +114,7 @@ export function DatePickerPopover({ open, onOpenChange, value, onChange }: Props
                   className={`flex h-10 w-10 items-center justify-center rounded-full text-sm transition-colors ${
                     isCurrentSelected
                       ? "bg-blue-600 text-white"
-                      : "bg-[#1e2d40] text-gray-200 hover:bg-[#2a3547]"
+                      : "bg-[#27313c] text-gray-200 hover:bg-[#2f3a46]"
                   }`}
                 >
                   {monthIndex + 1}
@@ -141,7 +141,7 @@ export function DatePickerPopover({ open, onOpenChange, value, onChange }: Props
       parsed.day === day;
 
     return (
-      <div className="rounded-2xl bg-[#0d1526] p-4">
+      <div className="rounded-2xl bg-[#0b1117] p-4">
         <div className="mb-3 flex items-center justify-between">
           <button
             type="button"
@@ -170,7 +170,7 @@ export function DatePickerPopover({ open, onOpenChange, value, onChange }: Props
                   className={`flex h-9 w-9 items-center justify-center rounded-full text-sm transition-colors ${
                     isSelected(day)
                       ? "bg-blue-600 text-white"
-                      : "text-gray-200 hover:bg-[#1e2d40]"
+                      : "text-gray-200 hover:bg-[#27313c]"
                   }`}
                 >
                   {day}

@@ -230,7 +230,7 @@ export function TimePickerPopover({
     meridiem: "AM" | "PM",
     onMeridiemChange: (value: "AM" | "PM") => void
   ) => (
-    <div className="flex-1 rounded-2xl bg-[#0d1526] p-4">
+    <div className="flex-1 rounded-2xl bg-[#0b1117] p-4">
       <p className="mb-3 text-center text-xs font-medium text-gray-300">{label}</p>
       <div className="mb-3 flex items-center justify-center gap-1.5">
         {slots.map((slot, index) => (
@@ -241,7 +241,7 @@ export function TimePickerPopover({
               className={`flex h-9 w-9 items-center justify-center rounded-full text-sm transition-colors ${
                 activeSlot === slot
                   ? "bg-blue-600 text-white"
-                  : "bg-[#1e2d40] text-gray-200 hover:bg-[#2a3547]"
+                  : "bg-[#27313c] text-gray-200 hover:bg-[#2f3a46]"
               }`}
             >
               {getDigit(slot)}
@@ -260,7 +260,7 @@ export function TimePickerPopover({
               className={`rounded-md px-3 py-1 text-[10px] font-medium ${
                 meridiem === value
                   ? "bg-blue-600 text-white"
-                  : "bg-[#1e2d40] text-gray-300 hover:bg-[#2a3547]"
+                  : "bg-[#27313c] text-gray-300 hover:bg-[#2f3a46]"
               }`}
             >
               {value}
@@ -296,7 +296,7 @@ export function TimePickerPopover({
           )}
         </div>
 
-        <div className="mt-4 rounded-2xl bg-[#0d1526] p-4">
+        <div className="mt-4 rounded-2xl bg-[#0b1117] p-4">
           <div className="grid grid-cols-3 gap-2">
             {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((digit) => {
               const disabled = numberDisabled(String(digit));
@@ -306,7 +306,7 @@ export function TimePickerPopover({
                   type="button"
                   disabled={disabled}
                   onClick={() => handleNumberTap(String(digit))}
-                  className="flex h-12 items-center justify-center rounded-full bg-[#1e2d40] text-base font-medium text-gray-100 transition-colors hover:bg-[#2a3547] disabled:cursor-not-allowed disabled:bg-[#0d1526] disabled:text-gray-600 disabled:hover:bg-[#0d1526]"
+                  className="flex h-12 items-center justify-center rounded-full bg-[#27313c] text-base font-medium text-gray-100 transition-colors hover:bg-[#2f3a46] disabled:cursor-not-allowed disabled:bg-[#0b1117] disabled:text-gray-600 disabled:hover:bg-[#0b1117]"
                 >
                   {digit}
                 </button>
@@ -317,14 +317,14 @@ export function TimePickerPopover({
               type="button"
               disabled={numberDisabled("0")}
               onClick={() => handleNumberTap("0")}
-              className="flex h-12 items-center justify-center rounded-full bg-[#1e2d40] text-base font-medium text-gray-100 transition-colors hover:bg-[#2a3547] disabled:cursor-not-allowed disabled:bg-[#0d1526] disabled:text-gray-600 disabled:hover:bg-[#0d1526]"
+              className="flex h-12 items-center justify-center rounded-full bg-[#27313c] text-base font-medium text-gray-100 transition-colors hover:bg-[#2f3a46] disabled:cursor-not-allowed disabled:bg-[#0b1117] disabled:text-gray-600 disabled:hover:bg-[#0b1117]"
             >
               0
             </button>
             <button
               type="button"
               onClick={handleBackspace}
-              className="flex h-12 items-center justify-center rounded-full bg-[#1e2d40] text-gray-300 transition-colors hover:bg-[#2a3547]"
+              className="flex h-12 items-center justify-center rounded-full bg-[#27313c] text-gray-300 transition-colors hover:bg-[#2f3a46]"
               aria-label="Backspace"
             >
               <Delete className="h-4 w-4" />

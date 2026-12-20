@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./management.css";
+import "./fit.css";
+import "./fit-fill.css";
+import "./overlays.css";
 import { Providers } from "@/components/providers";
 
 export const metadata: Metadata = {

@@ -1,0 +1,25 @@
+/*
+ * One look for every floating surface (dialogs, drawers, popovers, menus), whichever section opens it.
+ * Loaded last so the section skins (Kora, Team, Settings, Calendar) cannot drift away from the app palette.
+ */
+.nv-dialog,.cl-event-dialog,.st-dialog,.tm-dialog,.kr-dialog{background:#0b121b!important;background-image:none!important;border:1px solid #2b3948!important;border-radius:12px!important;box-shadow:0 24px 70px rgba(0,0,0,.65)!important;color:#e4edf7}
+.nv-create-popover,.nv-menu-panel,.kr-move-menu,.cl-launcher{background:#0e151e!important;background-image:none!important;border:1px solid #2b3948!important;border-radius:11px!important;box-shadow:0 18px 50px rgba(0,0,0,.6)!important}
+.nv-menu-panel [role=separator]{background:#27313c}
+.nv-menu-item[data-highlighted],.nv-menu-item:focus-visible{background:#1d2630;color:#fff}
+.nv-menu-item[data-state=checked]{background:#17283d;color:#a9d0ff}
+.nv-create-popover>button:not(.nv-button){background:#111923;border-color:#2b3744}
+.nv-create-popover>button:not(.nv-button):hover{background:#1a2430;border-color:#3b4a5a}
+
+/* Fields and buttons inside any dialog share the base look too. */
+.kr-dialog .nv-input,.tm-dialog .nv-input,.st-dialog .nv-input,.cl-event-dialog .nv-input,.nv-dialog .nv-input{background:#0c141d;border:1px solid #2a3746;border-radius:6px;color:#d7e0e9}
+.kr-dialog .nv-input:focus,.tm-dialog .nv-input:focus,.st-dialog .nv-input:focus,.cl-event-dialog .nv-input:focus,.nv-dialog .nv-input:focus{border-color:#6388b7}
+.kr-dialog .nv-button,.tm-dialog .nv-button,.st-dialog .nv-button,.cl-event-dialog .nv-button{background:#111923;background-image:none;border:1px solid #2b3744;border-radius:6px;color:#d7e1ec}
+.kr-dialog .nv-button:hover,.tm-dialog .nv-button:hover,.st-dialog .nv-button:hover,.cl-event-dialog .nv-button:hover{background:#1e2a37;border-color:#3b4a5a}
+.kr-dialog .nv-button-primary,.tm-dialog .nv-button-primary,.st-dialog .nv-button-primary,.cl-event-dialog .nv-button-primary{background:#143865;background-image:none;border-color:#285488;color:#a9d0ff}
+.kr-dialog .nv-button-primary:hover,.tm-dialog .nv-button-primary:hover,.st-dialog .nv-button-primary:hover,.cl-event-dialog .nv-button-primary:hover{background:#1a4577}
+.kr-dialog .nv-button-danger,.tm-dialog .nv-button-danger,.st-dialog .nv-button-danger,.cl-event-dialog .nv-button-danger{background:#34191d;background-image:none;border-color:#633038;color:#faadb6}
+.kr-dialog .nv-list-item,.kr-dialog .nv-search{background:#0f1720;border-color:#27313c}
+
+/* Page actions that live in the top bar are compact. */
+.nv-topbar-actions .nc-add{width:32px;height:32px;border-radius:8px}
+.nv-topbar-actions .nc-add svg{width:16px;height:16px}

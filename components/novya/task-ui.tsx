@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import Link from "next/link";
-import { Check, MoreHorizontal, Plus, Search } from "lucide-react";
+import { Check, ListPlus, MoreHorizontal, Search } from "lucide-react";
 import { RecordData, display } from "@/lib/novya";
 
 export function dateKey(value: unknown) {
@@ -20,10 +20,10 @@ export function taskPerson(value: unknown) {
   return value && typeof value === "object" ? display((value as RecordData).name) : "Unassigned";
 }
 export function TaskNavigation({ team = false }: { team?: boolean }) {
-  return <div className="tk-navigation"><div className="tk-segment"><Link href="/tasks" className={!team ? "selected" : ""}>My Tasks</Link><Link href="/tasks/team" className={team ? "selected" : ""}>Team</Link></div><Link className="tk-create" href="/tasks/create" aria-label="Create and assign task"><Plus size={18}/></Link></div>;
+  return <div className="tk-navigation"><div className="tk-segment"><Link href="/tasks" className={!team ? "selected" : ""}>My Tasks</Link><Link href="/tasks/team" className={team ? "selected" : ""}>Team</Link></div><Link className="tk-create" href="/tasks/create" aria-label="Create and assign task" title="New task"><ListPlus size={17}/></Link></div>;
 }
 export function TaskMetrics({ metrics }: { metrics: { label: string; value: React.ReactNode; note: string; tone?: string }[] }) {
-  return <div className="tk-metrics">{metrics.map(m => <section className="tk-metric" key={m.label}><h2>{m.label}</h2><strong>{m.value}</strong><p className={m.tone ?? ""}>{m.note}</p></section>)}</div>;
+  return <div className="tk-metrics">{metrics.map(m => <section className="tk-metric" key={m.label}><h2>{m.label}</h2><strong>{m.value}</strong><p className={(m.tone === "red" || m.tone === "amber") && !(Number(m.value) > 0) ? "" : m.tone ?? ""}>{m.note}</p></section>)}</div>;
 }
 export function TaskSearch({ value, change, placeholder = "Search tasks or linked records" }: { value: string; change: (v: string) => void; placeholder?: string }) {
   return <label className="tk-search"><Search size={13}/><input aria-label={placeholder} placeholder={placeholder} value={value} onChange={e => change(e.target.value)}/></label>;

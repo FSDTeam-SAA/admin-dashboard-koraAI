@@ -1,0 +1,79 @@
+/*
+ * Fill rules, part 2: the main list card of a page stretches to the bottom of the screen, its rows fill it, and its
+ * pager sits at the bottom edge. Same breakpoints as fit.css; smaller screens keep the normal flowing layout.
+ */
+@media (min-width:1024px) and (min-height:600px){
+  /* ---- Team ---- */
+  .nv-shell .tm-page>.tm-card:is(:has(>div>.tm-table-scroll),:has(>.tm-table-scroll),:has(>div>.tm-rows),:has(>.tm-rows)){flex:1 1 0;min-height:220px;display:flex;flex-direction:column;overflow:hidden}
+  .nv-shell .tm-page>.tm-card>:is(div:has(>.tm-table-scroll),div:has(>.tm-rows),.tm-rows,.tm-table-scroll){flex:1 1 0;min-height:0;overflow-y:auto}
+  .nv-shell .tm-page>.tm-card>:is(header,footer,.tm-pager){flex:none}
+  .nv-shell .tm-page>.fit-split{flex:1 1 0;min-height:260px;grid-template-rows:minmax(0,1fr);align-items:stretch}
+  .nv-shell .fit-split>.tm-card{display:flex;flex-direction:column;height:auto;min-height:0;overflow:hidden}
+  .nv-shell .fit-split>.tm-card>:is(div:has(>.tm-table-scroll),div:has(>.tm-rows),.tm-rows){flex:1 1 0;min-height:0;overflow-y:auto}
+  .nv-shell .fit-split>.tm-card>.nv-empty{flex:1 1 0;display:grid;place-content:center}
+  .nv-shell .fit-split>.tm-card>:is(header,footer,.tm-pager){flex:none}
+  .nv-shell .tm-columns>.tm-stack{display:flex;flex-direction:column;min-height:0}
+  .nv-shell .tm-columns>.tm-stack>.tm-card:has(.tm-rows){flex:1 1 0;min-height:140px;display:flex;flex-direction:column;overflow:hidden}
+  .nv-shell .tm-columns>.tm-stack>.tm-card:has(.tm-rows)>.tm-rows{flex:1 1 0;min-height:0;overflow-y:auto}
+  .nv-shell .tm-columns>.tm-stack>.tm-card:has(.tm-rows)>:is(header,.fit-pager,.kr-pagination){flex:none}
+  .nv-shell .tm-columns>.tm-stack>.tm-card:not(:has(.tm-rows)){flex:none}
+}
+
+@media (min-width:1024px) and (min-height:600px){
+  /* ---- Settings ---- */
+  .nv-shell .st-page>:is(.nv-two-column,.nv-card-grid,.nv-settings-overview-grid):not(:has(~ :is(.nv-two-column,.nv-card-grid,.nv-settings-overview-grid))){flex:1 1 0;min-height:200px;margin-bottom:0}
+  .nv-shell .st-page>.nv-two-column:not(:has(~ :is(.nv-two-column,.nv-card-grid,.nv-settings-overview-grid))){grid-template-rows:minmax(0,1fr)}
+  .nv-shell .st-page>.nv-two-column:not(:has(~ :is(.nv-two-column,.nv-card-grid,.nv-settings-overview-grid)))>*{min-height:0;overflow-y:auto}
+  .nv-shell .st-page>:is(.nv-card-grid,.nv-settings-overview-grid):not(:has(~ :is(.nv-two-column,.nv-card-grid,.nv-settings-overview-grid))){grid-auto-rows:minmax(0,1fr)}
+}
+
+@media (min-width:1024px) and (min-height:600px){
+  /* ---- Lists inside a single main panel (Kora lists, Live View organizations, ...) ---- */
+  .nv-shell :is(.nv-panel,.nc-card):has(>.fit-list-box){display:flex;flex-direction:column;min-height:0;overflow:hidden}
+  .nv-shell :is(.nv-panel,.nc-card)>.fit-list-box{flex:1 1 0;min-height:0;overflow-y:auto}
+  .nv-shell :is(.nv-panel,.nc-card):has(>.fit-list-box)>:not(.fit-list-box){flex:none}
+  .nv-shell :is(.lv-page,.kr-page:not(.kr-folders))>.nv-panel:has(>.fit-list-box){flex:1 1 0;min-height:220px}
+}
+
+@media (min-width:1024px) and (min-height:600px){
+  /* ---- Management ---- */
+  .nv-shell .nv-content:has(>.mg-page){display:flex;flex-direction:column}
+  .nv-shell .nv-content>.mg-page{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:14px;width:100%;align-self:stretch}
+  .nv-shell .mg-page>*{flex-shrink:0;margin-top:0;margin-bottom:0}
+  .nv-shell .mg-page>.mg-dashboard-grid{flex:1 1 0;min-height:300px;grid-template-rows:minmax(0,1fr)}
+  .nv-shell .mg-page>.mg-dashboard-grid>.mg-directory{min-height:0;overflow:hidden}
+  .nv-shell .mg-page>.nc-directory{flex:1 1 0;min-height:240px}
+  .nv-shell .mg-page>div:has(>.nc-directory){flex:1 1 0;min-height:240px;display:flex;flex-direction:column}
+  .nv-shell .mg-page>div>.nc-directory{flex:1 1 0;min-height:0}
+}
+
+@media (min-width:1024px) and (min-height:600px){
+  /* ---- Pages whose main list panel sits straight in the content area (resource lists, approvals, runs) ---- */
+  .nv-shell .nv-content:is(:has(>.nv-panel>.fit-list-box),:has(>.nc-card>.fit-list-box)){display:flex;flex-direction:column;gap:14px}
+  .nv-shell .nv-content:is(:has(>.nv-panel>.fit-list-box),:has(>.nc-card>.fit-list-box))>*{flex-shrink:0;margin-top:0;margin-bottom:0}
+  .nv-shell .nv-content>:is(.nv-panel,.nc-card):has(>.fit-list-box){flex:1 1 0;min-height:240px}
+  /* Customers keeps its own page root */
+  .nv-shell .nv-content:has(>.nc-page){display:flex;flex-direction:column}
+  .nv-shell .nv-content>.nc-page:not(.mg-page){flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:14px;width:100%;align-self:stretch}
+  .nv-shell .nc-page:not(.mg-page)>*{flex-shrink:0;margin-top:0;margin-bottom:0}
+  .nv-shell .nc-page:not(.mg-page)>.nc-card:has(>.fit-list-box){flex:1 1 0;min-height:240px}
+}
+
+@media (min-width:1024px) and (min-height:600px){
+  /* ---- Side columns: the last card takes the leftover height, so both columns end on the same line ---- */
+  .nv-shell :is(.nv-two-column,.lv-columns,.tm-columns,.ov-main-grid,.tk-columns)>:is(.nv-stack,.lv-stack,.tm-stack,.tk-side){display:flex;flex-direction:column}
+  .nv-shell :is(.nv-two-column,.lv-columns,.tm-columns,.ov-main-grid,.tk-columns)>:is(.nv-stack,.lv-stack,.tm-stack,.tk-side)>:last-child{flex:1 0 auto}
+}
+
+/* Page actions in the top bar always sit at the right edge, next to the bar's own controls (Kora's bar has its own auto margins). */
+.nv-shell .nv-topbar .nv-topbar-actions:not(:empty){margin-left:auto}
+.nv-shell .nv-topbar .nv-topbar-actions:not(:empty)~.kr-topbar-search,.nv-shell .nv-topbar .nv-topbar-actions:not(:empty)~.nv-global-search{margin-left:0}
+
+@media (min-width:1024px) and (min-height:600px){
+  .nv-shell .lv-location-grid.fit-list-box{align-content:start}
+}
+
+/* Use the whole width of the screen: no max-width caps on page roots (pages were left-aligned or centred with empty sides). */
+@media (min-width:1024px) and (min-height:600px){
+  .nv-shell .nv-content,.nv-shell .nv-content>:is(.cl-page,.nc-page,.ib-page,.lv-page,.ov-page,.tk-page,.tm-page,.st-page,.kr-page,.mg-page){max-width:none!important}
+}

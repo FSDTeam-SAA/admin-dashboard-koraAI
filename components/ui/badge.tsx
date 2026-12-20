@@ -10,7 +10,7 @@ const badgeVariants = cva(
         default: "bg-blue-600/20 text-blue-400 border border-blue-600/30",
         secondary: "bg-gray-700 text-gray-300",
         destructive: "bg-red-600/20 text-red-400 border border-red-600/30",
-        outline: "border border-[#2a3547] text-gray-400",
+        outline: "border border-[var(--ui-border,#2a3547)] text-gray-400",
         success: "bg-emerald-600/20 text-emerald-400 border border-emerald-600/30",
         warning: "bg-amber-600/20 text-amber-400 border border-amber-600/30",
         purple: "bg-purple-600/20 text-purple-400 border border-purple-600/30",

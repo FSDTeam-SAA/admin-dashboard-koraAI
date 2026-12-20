@@ -26,8 +26,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
           position="top-right"
           toastOptions={{
             style: {
-              background: "#0d1a2d",
-              border: "1px solid #1e2d40",
+              background: "#0e151e",
+              border: "1px solid #27313c",
               color: "#e2e8f0",
             },
           }}

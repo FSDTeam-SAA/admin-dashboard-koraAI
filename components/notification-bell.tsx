@@ -105,7 +105,7 @@ export function NotificationBell() {
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content align="end" sideOffset={10} collisionPadding={12} className="nv-menu-panel nv-notification-panel" aria-label="Notifications">
-          <div className="flex items-center justify-between border-b border-[#1e2d40] px-4 py-3">
+          <div className="flex items-center justify-between border-b border-[#27313c] px-4 py-3">
             <div>
               <p className="text-sm font-semibold text-gray-100">Notifications</p>
               <p className="text-[10px] text-gray-500">
@@ -140,7 +140,7 @@ export function NotificationBell() {
               notifications.map((notification) => {
                 const inner = (
                   <div
-                    className={`flex items-start gap-2.5 border-b border-[#1e2d40] px-4 py-3 transition-colors hover:bg-[#0d1a2d] ${
+                    className={`flex items-start gap-2.5 border-b border-[#27313c] px-4 py-3 transition-colors hover:bg-[#0e151e] ${
                       notification.isRead ? "" : "bg-blue-600/5"
                     }`}
                   >
@@ -157,7 +157,7 @@ export function NotificationBell() {
                           </AvatarFallback>
                         )}
                       </Avatar>
-                      <span className="absolute -bottom-0.5 -right-0.5 rounded-full bg-[#0a1628] text-xs leading-none">
+                      <span className="absolute -bottom-0.5 -right-0.5 rounded-full bg-[#0b121b] text-xs leading-none">
                         {TYPE_ICON[notification.type] || "🔔"}
                       </span>
                     </div>
@@ -187,7 +187,7 @@ export function NotificationBell() {
                           event.stopPropagation();
                           markReadMutation.mutate(notification._id);
                         }}
-                        className="shrink-0 rounded p-1 text-gray-500 hover:bg-[#1e2d40] hover:text-blue-400"
+                        className="shrink-0 rounded p-1 text-gray-500 hover:bg-[#27313c] hover:text-blue-400"
                         title="Mark as read"
                         aria-label="Mark as read"
                       >

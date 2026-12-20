@@ -1,7 +1,8 @@
 ﻿"use client";
 
 import "@/app/overview.css";
-import { useState, type ReactNode } from "react";
+import { FitPager, useFitSlice } from "./fit-list";
+import { useState, type ReactNode, useRef } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowUpRight, Building2, Euro, Activity, AlertTriangle, Sparkles, ShieldCheck, Rocket, CircleCheck } from "lucide-react";
@@ -41,6 +42,8 @@ export function OverviewPage() {
     const [month, setMonth] = useState<string>();
     const data = query.data?.data;
     const series = data?.revenueGrowth.series ?? [];
+    const activityRef = useRef<HTMLDivElement>(null);
+    const activity = useFitSlice(activityRef, data?.criticalActivity ?? [], { fallback: 6, itemSelector: ".ov-activity-item" });
     const selected = series.find(m => m.key === month) ?? series.at(-1);
     const revenue = selected?.total ?? 0;
     const period = series.length ? `${series[0].month} – ${series.at(-1)?.month} ${series.at(-1)?.key.slice(0, 4)}` : "Paid invoice revenue by month";
@@ -64,10 +67,10 @@ export function OverviewPage() {
                     })}</div><p className="ov-source-note">Based on paid invoices for {selected?.month ?? "the selected month"}.</p>
                 </Panel>
                 <Panel className="ov-activity" title="Critical Activity" subtitle="Latest incidents, alerts and deployments" action={<Link className="ov-text-link" href="/system-health">View all<ArrowUpRight size={12}/></Link>}>
-                    {data.criticalActivity.length ? <div className="ov-activity-list">{data.criticalActivity.map((a, index) => {
+                    {data.criticalActivity.length ? <><div className="ov-activity-list" ref={activityRef}>{activity.visible.map((a, index) => {
                         const Icon = a.type === "deployment" ? Rocket : a.type === "incident" ? ShieldCheck : AlertTriangle;
                         return <Link key={`${a.type}-${a.at}-${index}`} href={a.type === "incident" || a.type === "deployment" ? "/system-health" : "/live-view"} className="ov-activity-item"><span className="ov-icon"><Icon size={16}/></span><div><strong>{a.title}</strong><p>{a.subtitle}</p><time dateTime={a.at}>{new Date(a.at).toLocaleString("en-GB", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}</time></div><ArrowUpRight size={13}/></Link>;
-                    })}</div> : <div className="ov-activity-empty"><span className="ov-empty-icon"><CircleCheck size={25}/></span><strong>No critical activity</strong><p>No open incidents or recent alerts.</p><Link className="ov-text-link" href="/system-health">View system health<ArrowUpRight size={12}/></Link></div>}
+                    })}</div><FitPager page={activity.page} pages={activity.pages} setPage={activity.setPage} total={activity.total} noun="events"/></> : <div className="ov-activity-empty"><span className="ov-empty-icon"><CircleCheck size={25}/></span><strong>No critical activity</strong><p>No open incidents or recent alerts.</p><Link className="ov-text-link" href="/system-health">View system health<ArrowUpRight size={12}/></Link></div>}
                 </Panel>
             </div>
             <section className="ov-insights" aria-labelledby="overview-insights-title"><div className="ov-section-heading"><h2 id="overview-insights-title">Admin insights</h2><p>Signals from your platform records</p></div>

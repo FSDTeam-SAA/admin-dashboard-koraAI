@@ -1166,7 +1166,7 @@ export function InboxWorkspace({
                                     className={`mt-2 flex items-center gap-2 rounded-xl border px-3 py-2 text-sm ${
                                       isMe
                                         ? "border-blue-400/40 bg-blue-500/10 text-white"
-                                        : "border-[#31445e] bg-[#10171e] text-gray-100"
+                                        : "border-[#34414e] bg-[#10171e] text-gray-100"
                                     }`}
                                   >
                                     <Paperclip className="h-4 w-4 shrink-0 text-gray-400" />

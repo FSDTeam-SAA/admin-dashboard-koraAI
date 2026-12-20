@@ -49,3 +49,12 @@
 .nv-kora-dialog.nv-drawer .nv-kora-dialog-welcome{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:240px}
 .nv-kora-dialog.nv-drawer .nv-kora-dialog-compose{flex-shrink:0;padding-top:20px;border-top:1px solid #26313e}
 @media(max-width:480px){.nv-kora-dialog{padding:22px 18px}.nv-kora-dialog-actions{align-items:flex-start;flex-direction:column}.nv-kora-dialog-actions .nv-button{width:100%}.nv-kora-dialog.nv-drawer{padding:28px 20px}}
+.nv-pulse-chart{height:230px}
+.nv-topbar-actions{display:flex;align-items:center;gap:8px;margin-left:auto;padding-right:15px;border-right:1px solid #1c232b}.nv-topbar-actions:not(:empty)+.nv-global-search{margin-left:0}.nv-topbar-actions:empty{display:none}.nv-topbar-actions .nv-button,.nv-topbar-actions a,.nv-topbar-actions button{padding-top:5px;padding-bottom:5px}.nv-page-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.nv-breadcrumb-back{display:inline-flex;align-items:center;gap:6px;color:#cfd5dc;font-weight:500;padding:4px 9px 4px 7px;margin:-4px 0;border:1px solid #2a333d;border-radius:6px;background:#0d141b}.nv-breadcrumb-back:hover{color:#fff;border-color:#3b4a5a;background:#16202a}.nv-breadcrumb-back svg{color:#8ab4ec;transition:transform .15s}.nv-breadcrumb-back:hover svg{transform:translateX(-2px)}
+.nv-crumb-slot{display:contents}.nv-crumb-title{color:#cfd5dc;font-weight:500;max-width:34vw;overflow:hidden;text-overflow:ellipsis}.nv-breadcrumb{min-width:0}.nv-breadcrumb>*{flex-shrink:0}.nv-breadcrumb .nv-crumb-title{flex-shrink:1}
+.nv-topbar-actions{min-width:0}.nv-topbar-actions .nv-search,.nv-topbar-actions .tm-search{min-width:150px}
+@media(min-width:1200px){.nv-heading-guard{display:none}}
+@media(max-width:1399px){.nv-scope{display:none}}
+/* Neutral surfaces for shared controls inside the admin app (login keeps its own navy defaults). */
+.nv-shell,.nv-dialog,.nv-menu-panel{--ui-surface:#0b1117;--ui-border:#2f3a46;--ui-hover:#1d2630;--ui-hover-2:#26303b}

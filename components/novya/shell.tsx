@@ -9,12 +9,13 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
-import { LayoutDashboard, Sparkles, Radio, ShieldCheck, CheckSquare, Inbox, CalendarDays, Building2, Users, Activity, Workflow, Settings, Menu, X, Search, ChevronRight, ChevronLeft, ArrowUp, LogOut, UserRound } from "lucide-react";
+import { LayoutDashboard, Sparkles, Radio, ShieldCheck, CheckSquare, Inbox, CalendarDays, Building2, Users, Activity, Workflow, Settings, Menu, X, Search, ChevronRight, ChevronLeft, ArrowLeft, ArrowUp, LogOut, UserRound } from "lucide-react";
 import { Folder, FileSearch, Briefcase, Zap, Brain, BookOpen, Upload, History, MessageSquare, Network, CreditCard, UserPlus, LogIn, Clock, ChartNoAxesCombined, LockKeyhole, Palette, Plug, Database, SlidersHorizontal, Bell, Globe, type LucideIcon } from "lucide-react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { KoraRecentConversations } from "./kora-folders";
 import { CreateLauncher } from "./create-launcher";
 import { KoraOrb } from "./kora-orb";
+import { SectionLabelContext } from "./primitives";
 import { VoiceInput } from "./voice-input";
 import { novya, errorMessage } from "@/lib/novya";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
@@ -54,6 +55,20 @@ const subnavIcons: Record<string, LucideIcon> = {
     "/settings/kora": Sparkles, "/settings/data": Database, "/settings/audit": ShieldCheck, "/settings/advanced": SlidersHorizontal,
 };
 function SubnavIcon({ href }: { href: string }) { const Icon = subnavIcons[href] ?? Clock; return <Icon size={16} aria-hidden="true"/>; }
+const knownRoutes: Record<string, string> = Object.fromEntries([["/approvals/all", "All approvals"] as const, ...navigation.map(n => [n.href, n.label] as const), ...Object.values(subnavigation).flat().map(([label, href]) => [href, label] as const)]);
+/** Where a sub-page goes "back" to: its parent list (or the record, when editing). Top-level pages have no back target. */
+function backTarget(path: string): { href: string; label: string } | null {
+    if (knownRoutes[path]) return null;
+    const parts = path.split("/").filter(Boolean);
+    if (parts[0] === "approvals" && parts.length > 1 && parts[1] !== "all") return { href: "/approvals/all", label: "All approvals" };
+    if (parts[0] === "approvals" && parts[1] === "all" && parts.length === 2) return null;
+    let ancestor = "";
+    for (let i = parts.length - 1; i > 0; i--) { const candidate = "/" + parts.slice(0, i).join("/"); if (knownRoutes[candidate]) { ancestor = candidate; break; } }
+    if (!ancestor) return null;
+    const label = knownRoutes[ancestor];
+    const detail = "/" + parts.slice(0, -1).join("/");
+    return parts[parts.length - 1] === "edit" && parts.length > 2 && !knownRoutes[detail] ? { href: detail, label } : { href: ancestor, label };
+}
 export function NovyaShell({ children }: {
     children: React.ReactNode;
 }) {
@@ -74,6 +89,8 @@ export function NovyaShell({ children }: {
             };
         }>("/kora/chat", { message: prompt }), onSuccess: r => { setChat(false); setPrompt(""); router.push(`/kora/conversations/${r.data.conversation._id}`); } });
     const current = navigation.find(n => path === n.href || path.startsWith(n.href + "/"));
+    const back = root === "kora" ? null : backTarget(path);
+    const sectionLabel = back ? back.label : root === "team" ? teamTitle : root === "settings" ? "Settings" : current?.label ?? "Profile";
     return <div className={`nv-shell ${root === "settings" ? "st-shell" : root === "team" ? "tm-shell" : root === "calendar" ? "cl-shell" : root === "tasks" ? "tk-shell" : root === "inbox" ? "ib-shell" : root === "kora" ? "kr-shell" : root === "live-view" ? "lv-shell" : path === "/dashboard" ? "ov-shell" : ""}`}>
     {mobile && <button className="nv-mobile-backdrop" aria-label="Close navigation" onClick={() => setMobile(false)}/>}
     <aside className={`nv-sidebar ${mobile ? "nv-sidebar-open" : ""}`}><Link className="nv-brand" href="/dashboard" onClick={() => setMobile(false)}><span className="nv-brand-mark">N</span>NOVYA</Link><button className="nv-mobile-close" aria-label="Close menu" onClick={() => setMobile(false)}><X size={20}/></button>
@@ -83,9 +100,9 @@ export function NovyaShell({ children }: {
       <Link className={`nv-settings-link ${root === "settings" ? "nv-nav-active" : ""}`} href="/settings" onClick={() => setMobile(false)}><Settings size={17}/>Settings</Link>
       <div className="nv-sidebar-footer"><span className="nv-status-dot"/>Admin platform</div>
     </aside>
-    <div className="nv-main"><header className="nv-topbar"><button className="nv-menu-button" aria-label="Open navigation" onClick={() => setMobile(true)}><Menu size={20}/></button><div className="nv-breadcrumb">{root === "kora" ? <span className="kr-topbar-title">{koraTitle}</span> : <>Admin <ChevronRight size={13}/></>}{root !== "kora" && <strong>{root === "team" ? teamTitle : root === "settings" ? "Settings" : current?.label ?? "Profile"}</strong>}</div>{root === "live-view" && <nav className="lv-top-tabs" aria-label="Live View sections">{subnavigation["live-view"].map(([label, href]) => <Link href={href} key={href} className={path === href || (href !== "/live-view" && path.startsWith(href + "/")) ? "selected" : ""}>{label === "All Conversations" ? "Conversations" : label === "Organizations" ? "All orgs" : label}</Link>)}</nav>}<form className={`nv-global-search ${root === "kora" && koraSearch ? "kr-search-open" : ""}`} onSubmit={e => { e.preventDefault(); if (search.trim())
+    <div className="nv-main"><header className="nv-topbar"><button className="nv-menu-button" aria-label="Open navigation" onClick={() => setMobile(true)}><Menu size={20}/></button><div className="nv-breadcrumb">{root === "kora" ? <span className="kr-topbar-title">{koraTitle}</span> : <>Admin <ChevronRight size={13}/></>}{root !== "kora" && (back ? <Link href={back.href} className="nv-breadcrumb-back" title={`Back to ${back.label}`} aria-label={`Back to ${back.label}`}><ArrowLeft size={13}/>{back.label}</Link> : <strong>{sectionLabel}</strong>)}<span id="nv-crumb-slot" className="nv-crumb-slot"/></div>{root === "live-view" && <nav className="lv-top-tabs" aria-label="Live View sections">{subnavigation["live-view"].map(([label, href]) => <Link href={href} key={href} className={path === href || (href !== "/live-view" && path.startsWith(href + "/")) ? "selected" : ""}>{label === "All Conversations" ? "Conversations" : label === "Organizations" ? "All orgs" : label}</Link>)}</nav>}<div id="nv-topbar-actions" className="nv-topbar-actions"/><form className={`nv-global-search ${root === "kora" && koraSearch ? "kr-search-open" : ""}`} onSubmit={e => { e.preventDefault(); if (search.trim())
         router.push(`/management/organizations?q=${encodeURIComponent(search.trim())}`); }}><Search size={14}/><input aria-label="Search organizations" placeholder="Search organizations..." value={search} onChange={e => setSearch(e.target.value)}/></form>{root === "kora" && <button className="kr-topbar-search" aria-label="Toggle organization search" aria-expanded={koraSearch} onClick={() => setKoraSearch(!koraSearch)}><Search size={16}/></button>}<span className="nv-scope" title={context.data?.data.role}>{context.data?.data.role??"Admin"}{ "\u00b7" } {context.data?.data.environment??"Context loading"}</span>{root !== "calendar" && <CreateLauncher ask={mode=>{setChatMode(mode);setChat(true);}}/>}<NotificationBell /><DropdownMenu modal={false}><DropdownMenuTrigger asChild><button type="button" className="nv-account-trigger" aria-label="Account menu"><span className="nv-avatar">{session?.user?.name?.slice(0, 1) ?? "A"}</span>{["kora", "live-view"].includes(root) && <><span>{session?.user?.name?.split(" ")[0] ?? "Admin"}</span><ChevronRight size={11}/></>}</button></DropdownMenuTrigger><DropdownMenuContent align="end" sideOffset={10} collisionPadding={12}><DropdownMenuLabel>{session?.user?.name ?? "Administrator"}</DropdownMenuLabel><DropdownMenuSeparator/><DropdownMenuItem asChild><Link href="/profile"><UserRound size={14}/>My profile</Link></DropdownMenuItem><DropdownMenuItem onSelect={() => signOut({ callbackUrl: "/login" })}><LogOut size={14}/>Sign out</DropdownMenuItem></DropdownMenuContent></DropdownMenu></header>
-        <div className="nv-body"><main className="nv-content"><ConnectionStatus/><AdminAccess personalAccount={root === "profile"}>{children}</AdminAccess></main></div>
+        <div className="nv-body"><main className="nv-content"><ConnectionStatus/><AdminAccess personalAccount={root === "profile"}><SectionLabelContext.Provider value={root === "kora" ? koraTitle : sectionLabel}>{children}</SectionLabelContext.Provider></AdminAccess></main></div>
     </div>
     <Dialog open={chat} onOpenChange={setChat}>
       <DialogContent overlayClassName="nv-kora-backdrop" className={`nv-dialog nv-kora-dialog ${chatMode === "chat" ? "nv-drawer" : ""}`}>
