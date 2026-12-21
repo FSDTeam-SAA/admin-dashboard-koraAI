@@ -1,9 +1,11 @@
 "use client";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowUpRight } from "lucide-react";
 import { DashboardSelect } from "@/components/ui/dashboard-select";
 import { novya, RecordData, display, ApiResult } from "@/lib/novya";
+import { startKoraSphere } from "@/lib/kora-sphere";
 
 export const knowledgeDomains = [
   ["organizations", "Organizations", "Company records, plans, locations and governance."],
@@ -36,11 +38,18 @@ export function useKoraSummary() { return useQuery({ queryKey: ["novya", "kora",
 export function KoraRecordCard({ row, href, code, description }: { row: RecordData; href: string; code?: string; description?: string }) {
   return <Link className="kr-record-card" data-fit-item href={href}><span className="kr-record-dot"/><div className="kr-record-main"><strong>{code && <small>{code} </small>}{display(row.title)}</strong><p>{display(row.subjectType ?? row.kind ?? "Platform")} {row.subjectName ? `· ${display(row.subjectName)}` : ""}</p>{description && <p>{description}</p>}</div><div className="kr-record-meta"><span>{row.owner_id ? display(row.owner_id) : display(row.executionLevel ?? row.status)}</span><span>{display(row.status)}</span><small>{dateLabel(row.updatedAt ?? row.createdAt)}</small></div><ArrowUpRight className="kr-card-arrow" size={14}/></Link>;
 }
-export function KoraGraph({ compact = false, children }: { compact?: boolean; children?: React.ReactNode }) {
+export function KoraGraph({ compact = false, sphere = false, children }: { compact?: boolean; sphere?: boolean; children?: React.ReactNode }) {
+  if (sphere) return <div className="kr-graph kr-graph-sphere"><KoraSphere />{children}</div>;
   // Fixed geometry keeps the graph stable while the live domain counts load.
   const points = Array.from({ length: 110 }, (_, index) => {
     const angle = index * 2.39996323, radius = 14 + Math.sqrt(index / 110) * 91;
     return { x: 150 + Math.cos(angle) * radius, y: 150 + Math.sin(angle) * radius, r: index % 13 === 0 ? 2.2 : .8 + (index % 3) * .35 };
   });
   return <div className={`kr-graph ${compact ? "kr-graph-compact" : ""}`}><svg viewBox="0 0 300 300" aria-label="Knowledge graph visualization" role="img"><defs><radialGradient id={compact ? "kr-small-glow" : "kr-glow"}><stop stopColor="#96c5ed" stopOpacity=".18"/><stop offset="1" stopColor="#96c5ed" stopOpacity="0"/></radialGradient></defs><circle cx="150" cy="150" r="148" fill={`url(#${compact ? "kr-small-glow" : "kr-glow"})`}/>{[75, 108, 140].map(r => <circle key={r} cx="150" cy="150" r={r} fill="none" stroke="#26323b" strokeWidth=".5"/>)}{points.map((point, index) => <g key={index}>{index % 4 === 0 && <line x1="150" y1="150" x2={point.x} y2={point.y} stroke="#638399" strokeWidth=".35" opacity=".2"/>}<circle cx={point.x} cy={point.y} r={point.r} fill="#d7eaff" opacity={.3 + (index % 6) * .12}/></g>)}<circle cx="150" cy="150" r="8" fill="#eef6ff"/><circle cx="150" cy="150" r="15" fill="#b6ddff" opacity=".13"/></svg>{children}</div>;
+}
+// The Kora Sphere from the Naneo website (Naneo_Kora_Sphere): a canvas renderer with the original glow and floor shadow.
+function KoraSphere() {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null), ballRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => { const canvas = canvasRef.current; return canvas ? startKoraSphere(canvas, ballRef.current) : undefined; }, []);
+  return <div className="kr-sphere" role="img" aria-label="Knowledge graph visualization"><div ref={ballRef} className="kr-sphere-ball"><canvas ref={canvasRef} /></div><span className="kr-sphere-shadow" /></div>;
 }
