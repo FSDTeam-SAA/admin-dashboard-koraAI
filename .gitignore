@@ -41,5 +41,5 @@ yarn-error.log*
 next-env.d.ts
 
 # local env files (secrets)
-.env.*
 !.env.example
+config.bat
